@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemesanan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-logo">Restoran Ayam Penyet<span> Sambal Ijo.</span></a>
+
+  <div class="navbar-nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">Tentang Kami</a>
+    <a href="order.html">Pemesanan</a>
+    <a href="kontak.html">Kontak</a>
+    <a href="followus.html">Follow Us</a>
+  </div>
+</nav>
+
+<div class="order-container">
+    <h1>Pemesanan</h1>
+
+    <form id="orderForm">
+        <label>Nama:</label>
+        <input type="text" id="nama" required>
+
+        <label>Menu:</label>
+        <select id="menu">
+            <option>Ayam Penyet Sambal Ijo - Rp 15.000</option>
+            <option>Gurame Sambal Ijo - Rp 18.000</option>
+            <option>Daging Sambal Ijo - Rp 20.000</option>
+        </select>
+
+        <label>Jumlah:</label>
+        <input type="number" id="jumlah" min="1" required>
+
+        <button type="submit">Pesan</button>
+    </form>
+
+    <a id="downloadLink" style="display:none;" download="struk.txt">Download Struk</a>
+</div>
+
+<script>
+document.getElementById("orderForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  let nama = document.getElementById("nama").value;
+  let menu = document.getElementById("menu").value;
+  let jumlah = document.getElementById("jumlah").value;
+
+  let struk =
+    "=== STRUK PEMBELIAN ===\n" +
+    "Nama: " + nama + "\n" +
+    "Menu: " + menu + "\n" +
+    "Jumlah: " + jumlah + "\n" +
+    "Terima kasih telah memesan!";
+
+  let blob = new Blob([struk], { type: "text/plain" });
+  let link = document.getElementById("downloadLink");
+  link.href = URL.createObjectURL(blob);
+  link.style.display = "block";
+});
+</script>
+<!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 RAP Sambal Ijo | All Rights Reserved</p>
+        <p>Ikuti kami di:
+            <a href="#">Instagram</a> |
+            <a href="#">Facebook</a> |
+            <a href="#">TikTok</a>
+        </p>
+    </footer>
+
+</body>
+</html>
